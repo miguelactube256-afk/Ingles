@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Black Cat — Gothic Interactive Presentation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <div id="loader" class="loader" aria-label="Cinematic intro loading screen">
+    <div class="loader-stage">
+      <div class="loader-moon" aria-hidden="true"></div>
+      <div class="loader-ravens" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="loader-eye" aria-hidden="true">
+        <span></span>
+      </div>
+      <div class="loader-title">
+        <small>Edgar Allan Poe • 1843</small>
+        <strong>THE BLACK CAT</strong>
+        <em>an interactive gothic confession</em>
+      </div>
+      <div class="loader-steps" aria-hidden="true">
+        <b>opening confession</b>
+        <b>lighting the cellar</b>
+        <b>summoning the witness</b>
+        <b>revealing the wall</b>
+      </div>
+      <div class="loader-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+
+  <main id="app" class="app" data-chapter="0">
+    <header class="topbar glass-panel">
+      <div class="brand">
+        <span class="brand-mark">◐</span>
+        <div>
+          <strong>THE BLACK CAT</strong>
+          <small>Edgar Allan Poe • 1843</small>
+        </div>
+      </div>
+      <div class="chapter-readout">
+        <span id="chapterNumber">01</span>
+        <div class="progress-track"><i id="progressBar"></i></div>
+        <span id="chapterName">The Eye Opens</span>
+      </div>
+      <button id="truthButton" class="truth-button" type="button">Truth Mode</button>
+    </header>
+
+    <nav class="chapter-orbit glass-panel" aria-label="Presentation chapters">
+      <button type="button" class="nav-dot active" data-go="0"><span>Intro</span></button>
+      <button type="button" class="nav-dot" data-go="1"><span>Author</span></button>
+      <button type="button" class="nav-dot" data-go="2"><span>Summary</span></button>
+      <button type="button" class="nav-dot" data-go="3"><span>Characters</span></button>
+      <button type="button" class="nav-dot" data-go="4"><span>Themes</span></button>
+      <button type="button" class="nav-dot" data-go="5"><span>Conclusion</span></button>
+    </nav>
+
+    <aside class="instruction glass-panel">
+      <span>Scroll</span>
+      <b>or use ← →</b>
+    </aside>
+
+    <section class="scene active" data-title="The Eye Opens" data-accent="amber">
+      <div class="scene-bg haunted-window">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="intro-layout">
+        <div class="cat-oracle" id="oracleEye" role="button" tabindex="0" aria-label="Interactive cat eye">
+          <div class="eye-halo"></div>
+          <div class="eye-shell">
+            <div class="eye-reflection"></div>
+            <div class="pupil"></div>
+          </div>
+          <div class="whisker w1"></div>
+          <div class="whisker w2"></div>
+          <div class="whisker w3"></div>
+        </div>
+        <article class="hero-copy glass-panel liquid-card tilt-card">
+          <span class="eyebrow">A gothic interactive presentation</span>
+          <h1>The Black Cat</h1>
+          <p class="lead">A dark and fascinating short story by Edgar Allan Poe about guilt, madness, violence, and the terrifying power of conscience.</p>
+          <div class="presenter-strip">
+            <span>Student 1</span><span>Student 2</span><span>Student 3</span><span>Student 4</span><span>Student 5</span>
+          </div>
+        </article>
+      </div>
+      <div class="floating-quote">“You can hide the crime, but not the cry.”</div>
+    </section>
+
+    <section class="scene" data-title="Poe's Cabinet" data-accent="silver">
+      <div class="scene-bg library-depth">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="split-layout">
+        <div class="poe-object tilt-card" aria-hidden="true">
+          <div class="book3d">
+            <div class="book-cover">POE</div>
+            <div class="book-pages"></div>
+            <div class="book-spine"></div>
+          </div>
+          <div class="ink-orbit"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <article class="glass-panel content-card reveal-card">
+          <span class="eyebrow">Student 1 — Introduction</span>
+          <h2>Meet the master of horror</h2>
+          <p>Good morning, everyone! Our group is here to present <strong>“The Black Cat”</strong>, written by Edgar Allan Poe.</p>
+          <p>Edgar Allan Poe was an American writer born in 1809. He became famous for mysterious and terrifying tales and is considered one of the founders of the modern horror and detective story.</p>
+          <div class="micro-grid">
+            <div><b>Famous works</b><span>The Raven • The Tell-Tale Heart</span></div>
+            <div><b>Published</b><span>The Black Cat — 1843</span></div>
+            <div><b>Main ideas</b><span>Guilt • Madness • Violence</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene" data-title="Confession Corridor" data-accent="red">
+      <div class="scene-bg cellar-lines"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="corridor-layout">
+        <article class="glass-panel content-card wide">
+          <span class="eyebrow">Student 2 — Summary</span>
+          <h2>The confession</h2>
+          <div class="memory-dossier" id="memoryDossier">
+            <b>01 / Prison confession</b>
+            <span>The narrator tells the story from prison, already condemned. The whole presentation begins like a confession file opening in the dark.</span>
+          </div>
+          <p>The narrator speaks from prison while waiting to be executed. He confesses that he was once gentle and loved animals, especially his black cat, Pluto.</p>
+          <p>Alcohol slowly changes him. He becomes cruel, hurts Pluto, and later kills him. That same night, his house burns down mysteriously.</p>
+          <p>After that, he finds a second black cat, almost identical to Pluto. The cat terrifies him and follows him everywhere. In the cellar, the narrator tries to attack it, but his wife stops him. In rage, he kills her and hides the body inside a wall.</p>
+          <p>When the police investigate, he thinks he is safe. But after he knocks on the wall, a terrible cry reveals the truth: the cat had been sealed inside and exposes the crime.</p>
+        </article>
+        <div class="memory-rail" id="memoryRail">
+          <button class="memory active" type="button" data-memory="0"><b>01</b><span>Prison confession</span></button>
+          <button class="memory" type="button" data-memory="1"><b>02</b><span>Pluto</span></button>
+          <button class="memory" type="button" data-memory="2"><b>03</b><span>The fire</span></button>
+          <button class="memory" type="button" data-memory="3"><b>04</b><span>The second cat</span></button>
+          <button class="memory" type="button" data-memory="4"><b>05</b><span>The wall</span></button>
+        </div>
+      </div>
+      <div class="memory-visual" id="memoryVisual" aria-hidden="true">
+        <div class="cell-window"></div>
+        <div class="chain left"></div>
+        <div class="chain right"></div>
+        <div class="spectral-cat"></div>
+      </div>
+    </section>
+
+    <section class="scene" data-title="Symbolic Cast" data-accent="violet">
+      <div class="scene-bg tarot-smoke"></div>
+      <div class="characters-layout">
+        <article class="glass-panel content-card slim">
+          <span class="eyebrow">Student 3 — Main Characters</span>
+          <h2>Every character is a symbol</h2>
+          <p>Click or hover the cards. Each one reveals a different part of the narrator's collapse.</p>
+        </article>
+        <div class="tarot-grid">
+          <button class="tarot-card tilt-card interact-card" type="button" data-character="narrator" aria-label="Open dossier about the narrator">
+            <span class="tarot-number">I</span><h3>The Narrator</h3><i class="sigil">☍</i>
+            <p>Protagonist and villain. He begins gentle, but alcohol and madness transform him into a cruel, unreliable narrator.</p>
+            <em class="tap-rune">open dossier</em>
+          </button>
+          <button class="tarot-card tilt-card interact-card" type="button" data-character="pluto" aria-label="Open dossier about Pluto">
+            <span class="tarot-number">II</span><h3>Pluto</h3><i class="sigil">◉</i>
+            <p>The first black cat. He represents love, loyalty, innocence, and the first victim of the narrator's cruelty.</p>
+            <em class="tap-rune">open dossier</em>
+          </button>
+          <button class="tarot-card tilt-card interact-card" type="button" data-character="secondCat" aria-label="Open dossier about the second cat">
+            <span class="tarot-number">III</span><h3>The Second Cat</h3><i class="sigil">◐</i>
+            <p>Almost identical to Pluto. It represents guilt and revenge, following the narrator until the truth appears.</p>
+            <em class="tap-rune">open dossier</em>
+          </button>
+          <button class="tarot-card tilt-card interact-card" type="button" data-character="wife" aria-label="Open dossier about the wife">
+            <span class="tarot-number">IV</span><h3>The Wife</h3><i class="sigil">✦</i>
+            <p>Kind, patient, and innocent. She represents the goodness the narrator destroys.</p>
+            <em class="tap-rune">open dossier</em>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" data-title="Conscience Machine" data-accent="green">
+      <div class="scene-bg machine-runes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="theme-layout">
+        <article class="glass-panel content-card theme-console">
+          <span class="eyebrow">Student 4 — Themes & Message</span>
+          <h2 id="themeTitle">Guilt</h2>
+          <p id="themeText">The narrator commits terrible crimes, and even though he tries to hide them, guilt always returns to haunt him. The second cat becomes guilt in physical form.</p>
+        </article>
+        <div class="conscience-machine" id="themeMachine" aria-label="Interactive themes">
+          <button type="button" class="theme-node active" data-theme="guilt">Guilt</button>
+          <button type="button" class="theme-node" data-theme="alcoholism">Self-destruction</button>
+          <button type="button" class="theme-node" data-theme="madness">Madness</button>
+          <button type="button" class="theme-node" data-theme="perverseness">Perverseness</button>
+          <button type="button" class="theme-node" data-theme="justice">Justice</button>
+          <div class="machine-core">
+            <div class="core-eye"><i></i></div>
+          </div>
+          <svg class="machine-lines" viewBox="0 0 600 600" aria-hidden="true">
+            <path d="M300 300 C170 220 140 120 95 82" />
+            <path d="M300 300 C430 190 475 92 515 74" />
+            <path d="M300 300 C120 310 92 405 62 520" />
+            <path d="M300 300 C460 330 530 405 552 514" />
+            <path d="M300 300 C300 210 300 130 300 46" />
+          </svg>
+        </div>
+      </div>
+      <div class="message-bar glass-panel">Central message: guilt and evil always find a way to come back to us.</div>
+    </section>
+
+    <section class="scene" data-title="The Wall Speaks" data-accent="amber">
+      <div class="scene-bg final-night"><span></span><span></span><span></span></div>
+      <div class="final-layout">
+        <article class="glass-panel content-card conclusion-card">
+          <span class="eyebrow">Student 5 — Opinion, Interpretation & Conclusion</span>
+          <h2>The real monster is conscience</h2>
+          <p>Our group really enjoyed <strong>“The Black Cat”</strong>. It is dark, intense, and still modern because addiction, guilt, and mental illness remain relevant today.</p>
+          <p>In our interpretation, Poe is not only writing about a cat. The black cat is a symbol of conscience and guilt. It does not need revenge; it simply reveals the truth.</p>
+          <p>Poe makes the reader uncomfortable by using a narrator who sounds calm and logical while describing terrible actions. This makes the story even more frightening.</p>
+          <h3>Thank you for your attention.</h3>
+          <small>We are now happy to answer any questions.</small>
+        </article>
+        <button class="wall3d" id="wallButton" type="button" aria-label="Knock on the wall">
+          <span class="brick b1"></span><span class="brick b2"></span><span class="brick b3"></span><span class="brick b4"></span>
+          <span class="brick b5"></span><span class="brick b6"></span><span class="brick b7"></span><span class="brick b8"></span>
+          <span class="hidden-eye left"></span><span class="hidden-eye right"></span>
+          <strong>knock the wall</strong>
+        </button>
+      </div>
+    </section>
+  </main>
+
+
+  <div class="ritual-flash" id="ritualFlash" aria-hidden="true"></div>
+  <div class="dossier-backdrop" id="dossierBackdrop" aria-hidden="true"></div>
+  <aside class="character-dossier glass-panel" id="characterDossier" role="dialog" aria-modal="true" aria-labelledby="dossierTitle" aria-hidden="true">
+    <button class="dossier-close" id="dossierClose" type="button" aria-label="Close dossier">×</button>
+    <div class="dossier-orb" id="dossierOrb"><i></i></div>
+    <span class="eyebrow" id="dossierEyebrow">Character file</span>
+    <h2 id="dossierTitle">The Narrator</h2>
+    <p id="dossierBody">Interactive character analysis.</p>
+    <div class="dossier-grid">
+      <div><b>Symbol</b><span id="dossierSymbol">Broken conscience</span></div>
+      <div><b>Presentation line</b><span id="dossierLine">Use this as a speaking cue.</span></div>
+    </div>
+    <button class="theme-jump" id="themeJump" type="button">connect to theme</button>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
